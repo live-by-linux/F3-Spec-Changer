@@ -85,7 +85,28 @@ public class SpecCommands {
                                     }))
             );
 
+            dispatcher.register(
+                    literal("specreset")
+                            .executes(context -> {
+
+                                CustomSpecs.CPU = null;
+                                CustomSpecs.GPU = null;
+                                CustomSpecs.DISPLAY = null;
+                                CustomSpecs.DRIVER = null;
+
+                                ConfigManager.save();
+
+                                context.getSource().sendFeedback(
+                                        Component.literal("Hardware restored.")
+                                );
+
+                                return 1;
+                            })
+            );
+
+
         });
 
     }
 }
+//If you havent picked it up already, these are the commands.

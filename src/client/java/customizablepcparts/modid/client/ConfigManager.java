@@ -33,15 +33,19 @@ public class ConfigManager {
                 SpecConfig config = GSON.fromJson(reader, SpecConfig.class);
 
                 if (config != null) {
-                    CustomSpecs.CPU = config.cpu;
-                    CustomSpecs.GPU = config.gpu;
-                    CustomSpecs.DISPLAY = config.display;
-                    CustomSpecs.DRIVER = config.driver;
+                    CustomSpecs.CPU = emptyToNull(config.cpu);
+                    CustomSpecs.GPU = emptyToNull(config.gpu);
+                    CustomSpecs.DISPLAY = emptyToNull(config.display);
+                    CustomSpecs.DRIVER = emptyToNull(config.driver);
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private static String emptyToNull(String value) {
+        return value == null || value.isBlank() ? null : value;
     }
 
     public static void save() {

@@ -1,3 +1,4 @@
+
 package customizablepcparts.modid.client.mixin;
 
 import customizablepcparts.modid.client.CustomSpecs;
@@ -32,10 +33,14 @@ public class DebugEntrySystemSpecsMixin {
         Consumer<DebugFact> replacement = original;
 
         switch (label) {
-            case "CPU" ->
+            case "CPU" -> {
+                if (CustomSpecs.CPU != null)
                     replacement = fact -> fact.value(CustomSpecs.CPU);
-            case "Display" ->
+            }
+            case "Display" -> {
+                if (CustomSpecs.DISPLAY != null)
                     replacement = fact -> fact.value(CustomSpecs.DISPLAY);
+            }
         }
 
         displayer.addFactToGroup(group, label, replacement);
@@ -53,14 +58,20 @@ public class DebugEntrySystemSpecsMixin {
             DebugGroup group,
             Collection<String> originalLines
     ) {
+        if (CustomSpecs.GPU == null && CustomSpecs.DRIVER == null) {
+            displayer.addToGroup(group, originalLines);
+            return;
+        }
+
         List<String> lines = List.of(
-                CustomSpecs.GPU,
-                CustomSpecs.DRIVER
+                CustomSpecs.GPU != null ? CustomSpecs.GPU : originalLines.stream().findFirst().orElse(""),
+                CustomSpecs.DRIVER != null ? CustomSpecs.DRIVER : originalLines.stream().skip(1).findFirst().orElse("")
         );
 
         displayer.addToGroup(group, lines);
     }
 }
+
 
 
 
